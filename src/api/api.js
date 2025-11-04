@@ -1,15 +1,21 @@
 
 
-const url = "https://pokeapi.co/api/v2/pokemon?limit=10";
+const url = "https://pokeapi.co/api/v2/pokemon?limit=5000";
 
 async function Api(){
     try{
-        const respons = await fetch(url)
+        const respons = await fetch(url);
+
+        if(!respons.ok){
+            throw new Error("Salio algo mal");
+        }
+
         const data = await respons.json()
         return data.results || [];
-    } catch {
-        console.log("Error")
-        return[];
+
+    } catch (error){
+        console.log("Error ", error);
+        throw Error;
     }
 }
 
